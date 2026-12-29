@@ -1,0 +1,644 @@
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,lmodern,booktabs,longtable,placeins,graphicx,tikz}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Haar mode spectrum, metallic entanglement: a two layer free fermion circuit},pdfauthor={Yitzchak Shmalo}}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\E}{\mathbb E}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\df}[1]{\phantomsection\label{def:#1}}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\rank}{rank}
+\emergencystretch=3em
+\raggedbottom
+
+\title[Haar mode spectrum, metallic entanglement]{Haar mode spectrum, metallic entanglement: a two layer free fermion circuit}
+\author[]{Yitzchak Shmalo}
+\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership). Email: \texttt{yitzchak.shmalo@mail.huji.ac.il}}
+\subjclass[2020]{Primary 82C10; Secondary 60B20, 81P68, 42C05, 47B36}
+\keywords{free fermion circuits, CMV matrices, circular unitary ensemble, entanglement entropy, number variance, level statistics}
+
+\begin{document}
+
+\begin{abstract}
+Killip and Nenciu wrote the Haar eigenvalue law as a random CMV matrix. Read as a quantum circuit, it is one period of a
+chain of $N$ fermion modes made of two layers of independent two mode gates, and its $N$ mode quasienergies are
+distributed exactly as the eigenphases of a Haar random unitary. Nevertheless the states which fill a window of
+quasienergies are those of a metal. For the half chain and any fixed window, one circuit has number variance
+$(\pi^{-2}+o(1))\ln N$ and entanglement entropy $(\frac13+o(1))\ln N$, as with every reflection switched off, while for
+Haar random modes the entropy is about $0.193N$ at half filling. The block of the filled projection which couples the half
+chain to the rest is, up to a bounded Hilbert--Schmidt error, that of an infinite clean wire. We also show that no one
+dimensional free fermion circuit of finite range has more than logarithmic fluctuations for a typical window.
+\end{abstract}
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+We prove that a free fermion circuit of depth two can have mode quasienergies with exactly the statistics of a Haar random unitary and the entanglement of a clean metal. The spectrum meant throughout is that of the $N$ single particle modes. The $2^N$ quasienergies of the circuit on its whole state space are sums of these and do not have random matrix statistics \cite{LVG}. Level statistics are the standard sign that a quantum system is chaotic, and the spectral form factor of a random circuit
+is one of the few things about it that can be computed and measured. The circuit is small: its
+single particle eigenvalues carry every spectral signature of a Haar random unitary while its eigenvectors behave like those of a clean
+wire.
+
+The circuit is classical as a matrix. Cantero, Moral and Vel\'azquez \cite[\S3]{CMV} showed that every unitary with a
+cyclic vector is unitarily equivalent to a product $LM$ of two block diagonal matrices with $2\times2$ blocks, and Killip and Nenciu
+\cite[Theorem~1]{KN} found independent laws of the blocks that reproduce the eigenvalues of a Haar unitary exactly. As a
+circuit it has depth two and $N-1$ gates, drawn in Figure~\ref{fig:circuit}. Its eigenvectors are a different matter.
+Breuer, Forrester and Smilansky \cite{BFS} studied the tridiagonal analogue of this family and found extended states for $\beta\ge2$; for CMV matrices with decaying coefficients see \cite{KS}, and for the shape of critical eigenvectors \cite{RV}.
+
+\begin{figure}[tbp]\centering
+\begin{tikzpicture}[scale=0.8]
+\foreach \x in {0,...,11} {\draw[gray] (\x,0) -- (\x,2.6); \node[below] at (\x,0) {\scriptsize\x};}
+\foreach \x in {1,3,...,9} {\draw[fill=orange!45] (\x-0.15,0.5) rectangle (\x+1.15,1.05); \node at (\x+0.5,0.77) {\scriptsize$\alpha_{\x}$};}
+\foreach \x in {0,2,...,10} {\draw[fill=blue!25] (\x-0.15,1.45) rectangle (\x+1.15,2.0); \node at (\x+0.5,1.72) {\scriptsize$\alpha_{\x}$};}
+\node[left] at (-0.4,0.77) {$M$}; \node[left] at (-0.4,1.72) {$L$};
+\draw[dashed,thick] (5.5,-0.5) -- (5.5,2.9); \node[above] at (2.7,2.6) {$A$}; \node[above] at (8.5,2.6) {$B$};
+\end{tikzpicture}
+\caption{One period $C=LM$ on $N=12$ modes; time runs upwards. The dashed line separates the region $A$ from the rest $B$.}\label{fig:circuit}
+\end{figure}
+
+\subsection*{Results} Fill all eigenmodes whose quasienergy lies in an arc $I$ of length $\ell\in(0,2\pi)$\df{I}, and let $V$ and
+$S$ be the number variance and the entanglement entropy of the region $A$ of the first $n=\lfloor N/2\rfloor$ modes. Let
+$C$ be the circuit of Figure~\ref{fig:circuit} with the independent random gates of Section~\ref{sec:circuit}.
+
+\begin{thm}\label{thm:main}
+\textup{(a)} The $N$ mode quasienergies of $C$ have exactly the law of the eigenangles of a Haar random unitary of size $N$.
+\textup{(b)} For every fixed arc, $\E V=\pi^{-2}\ln N+O_\ell(1)$, and $V/\ln N\to\pi^{-2}$ in probability.
+\textup{(c)} For every fixed arc, $\E S=\frac13\ln N+O_\ell(\sqrt{\ln N})$, and $S/\ln N\to\frac13$ in probability.
+More generally every R\'enyi entropy $S_\nu$, $\nu>0$, satisfies $S_\nu/\ln N\to(1+\nu^{-1})/6$.
+\textup{(d)} The inverse participation ratio of the modes, averaged over the modes, has mean at most $2\ln(N+1)/N$.
+\end{thm}
+
+In words: an observer of the eigenvalues cannot tell this circuit from a Haar random unitary, while an observer of the filled states sees a metal. Here and below $O_\ell(1)$ is a quantity bounded in $N$ by a constant that depends on $\ell$ only.
+
+Part (a) is the theorem of Killip and Nenciu. Part (b) is Theorems~\ref{thm:variance}
+and~\ref{thm:typical}, part (c) is Theorem~\ref{thm:typical} and Corollary~\ref{cor:spectrum}
+and part (d) is Theorem~\ref{thm:return}. By (d) the modes are spread over the chain, so the
+small entropy is not localisation. For a Haar random unitary in place of $C$ the half chain entropy is of order $N$. So (b) and (c) describe a single circuit, with probability tending to one, and not only the average.
+
+The tool behind (b) holds for every unitary and every region: the number variance averaged over the position of the arc is
+$\pi^{-2}\sum_{m\ge1}(1-\cos m\ell)L(m)/m^2$, where $L(m)$ measures what leaks out of the region in $m$ periods
+(Theorem~\ref{thm:identity}). It implies that every circuit of finite range in one dimension has $O(\ln n)$ fluctuations
+for a typical arc, whatever its disorder (Corollary~\ref{cor:local}). The symbols are listed in Appendix~\ref{sec:notation}.
+
+\subsection*{What is known} The variance of the number of eigenvalues of a Haar unitary in an arc grows like
+$\pi^{-2}\ln N$ \cite{CL}; our circuit has the same logarithm for a different quantity, the number of fermions in a
+region. For translation invariant free fermions the logarithm of the entropy is Widom's \cite{GK}, and for a clean chain the
+constants are known \cite{JK}. For disordered free fermions whose filled states lie among localised ones the entropy
+obeys an area law \cite{EPS}; a logarithm survives at the critical energies of the random dimer model \cite{MPS}, and
+under a compactly supported potential \cite{MS}. Here the disorder is spread over the whole chain. The inequality
+$S\ge(4\ln2)V$ is Klich's \cite{Klich}, and correlation matrices give $S$ and $V$ \cite{Peschel}. For Haar random
+Gaussian states the entropy obeys a volume law \cite{BHKRV}. Fluctuations of a conserved charge have been proposed as a
+measurable stand in for entanglement \cite{SRFKLL}. Upper bounds on eigenstate entropy from the density of states go
+back to Masanes \cite{Masanes}. The singular value method of Section~\ref{sec:entropy} was used by Cheng et al.
+\cite[eq.~(5)]{Cheng} for Hamiltonians with a spectral gap.
+
+\begin{figure}[tbp]\centering\includegraphics[width=0.8\linewidth]{figs/profile}
+\caption{The sizes of the gates. $|\alpha_k|^2$ is the reflection probability of bond $k$; it is small in most of the
+chain and of order one at its end.}\label{fig:profile}\end{figure}
+
+\section{The circuit}\label{sec:circuit}
+
+Let $e_0,\dots,e_{N-1}$ be the modes.\df{N} For $|\alpha|\le1$ put $\rho=(1-|\alpha|^2)^{1/2}$\df{alpha} and
+\[
+ \Theta(\alpha)=\begin{pmatrix}\bar\alpha&\rho\\ \rho&-\alpha\end{pmatrix}.
+\]
+$L$ applies $\Theta(\alpha_k)$ on the modes $k,k+1$ for even $k$, $M$ does so for odd $k$, and the mode left over in one of
+the two layers receives the phase $\bar\alpha_{N-1}$. The period is $C=LM$.\df{C} The coefficients are independent,
+$\alpha_{N-1}$ is uniform on the circle, and for $k\le N-2$ the density of $\alpha_k$ on the disc is proportional to
+$(1-|\alpha|^2)^{N-k-2}$, so that
+\begin{equation}\label{law}
+ \E\,\rho_k^2=\frac{N-k-1}{N-k}.
+\end{equation}
+By Killip and Nenciu \cite[Theorem~1 and Proposition~3.1]{KN} the eigenvalues of $C$ have the law of those of a Haar unitary, and the weights
+$|\langle e_0,u_j\rangle|^2$ of the first mode on the eigenvectors $u_j$\df{u} are uniform on the simplex and independent of
+them. Figures~\ref{fig:phases}--\ref{fig:formfactor} compare the two ensembles on what a spectrum can show.
+
+\begin{figure}[tbp]\centering\includegraphics[width=0.8\linewidth]{figs/phases}
+\caption{Eigenvalues of one circuit and of one Haar unitary, $N=64$.}\label{fig:phases}\end{figure}
+\begin{figure}[tbp]\centering\includegraphics[width=0.8\linewidth]{figs/spacing}
+\caption{Level spacings, $N=48$, $600$ samples of each.}\label{fig:spacing}\end{figure}
+\begin{figure}[tbp]\centering\includegraphics[width=0.8\linewidth]{figs/formfactor}
+\caption{Spectral form factor, $N=24$, $3000$ samples of each. Both follow $\min(m,N)$.}\label{fig:formfactor}\end{figure}
+
+\subsection*{Filled states} For an arc $I$ let $P$ be the spectral projection of $C$ on $I$, and let $\Pi$ be the projection
+on the region $A$ spanned by $e_0,\dots,e_{n-1}$.\df{PPi} The state that fills the range of $P$ is Gaussian. If $t_i$ are the
+eigenvalues of $\Pi P\Pi$ on $A$ then \cite{Peschel}
+\begin{gather*}
+ V=\sum_it_i(1-t_i)=\tr\,\Pi P\Pi(1-P),\qquad S=\sum_ih(t_i),\\
+ h(t)=-t\ln t-(1-t)\ln(1-t).
+\end{gather*}
+\df{VS}Figures~\ref{fig:mode_profile}--\ref{fig:occupations} show a mode, a filled state and its occupation numbers.
+
+\begin{figure}[tbp]\centering\includegraphics[width=0.8\linewidth]{figs/mode_profile}
+\caption{One eigenmode of each, $N=256$. Both are extended.}\label{fig:mode_profile}\end{figure}
+\begin{figure}[tbp]\centering\includegraphics[width=0.8\linewidth]{figs/correlation}
+\caption{$|\langle e_k,Pe_l\rangle|$ for the half filled state, $N=96$: the clean circuit ($\alpha_k=0$ except the
+last), the two layer circuit, a Haar unitary.}\label{fig:correlation}\end{figure}
+\begin{figure}[tbp]\centering\includegraphics[width=0.8\linewidth]{figs/occupations}
+\caption{Eigenvalues of the correlation matrix of the half chain, $N=256$. In the circuit, as in the clean wire,
+only a few differ from $0$ and $1$.}\label{fig:occupations}\end{figure}
+
+\section{The window identity}\label{sec:identity}
+
+\begin{thm}\label{thm:identity}
+Let $U$ be a unitary on $\mathbb C^N$, $\Pi$ a projection, $0<\ell<2\pi$, and $V(\theta)$ the number variance for the arc
+$(\theta,\theta+\ell)$. With $L(m)=\norm{\Pi U^m(1-\Pi)}_2^2$,\df{Lm}
+\begin{equation}\label{identity}
+ \int_0^{2\pi}V(\theta)\,\frac{d\theta}{2\pi}=\frac1{\pi^2}\sum_{m\ge1}(1-\cos m\ell)\,\frac{L(m)}{m^2}.
+\end{equation}
+\end{thm}
+
+The variance is a sum over pairs of eigenvalues of a weight that depends on their distance, and the Fourier series of that weight turns each term into a power of $U$. The proof is in Appendix~\ref{app:identity}.
+
+For $\ell=\pi$ the weight $p$ is $|\delta|/2\pi$ (Figure~\ref{fig:weights}), and~\eqref{identity} is the Fourier series of
+$|\delta|$. Figure~\ref{fig:identity} shows the two sides for three circuits, and Figure~\ref{fig:window_position} the
+function $V(\theta)$ itself.
+
+\begin{figure}[tbp]\centering\includegraphics[width=0.8\linewidth]{figs/weights}
+\caption{The weight~\eqref{pdelta} for $\ell=\pi$ and partial sums of its series.}\label{fig:weights}\end{figure}
+\begin{figure}[tbp]\centering\includegraphics[width=0.8\linewidth]{figs/identity}
+\caption{Partial sums of the right side of~\eqref{identity} (solid) approach the average over the window (dashed),
+$N=64$, one circuit of each kind.}\label{fig:identity}\end{figure}
+\begin{figure}[tbp]\centering\includegraphics[width=0.8\linewidth]{figs/window_position}
+\caption{The variance $V(\theta)$ as the window of width $\pi$ moves, for two circuits and the clean wire, $N=128$. It fluctuates by a few tenths and has no large excursions.}\label{fig:window_position}\end{figure}
+
+\section{Every circuit of finite range}\label{sec:local}
+
+\begin{cor}\label{cor:local}
+Suppose $\rank\Pi U^m(1-\Pi)\le rm$ for all $m\ge1$\df{r}, and $n=\rank\Pi\ge r$. Then the average in~\eqref{identity} is at most
+$\frac{2r}{\pi^2}\bigl(\ln(n/r)+3\bigr)$.
+\end{cor}
+
+The leakage is at most linear in $m$, and the weights are $m^{-2}$. The proof is in Appendix~\ref{app:local}. If instead $L(m)\le Cm^\beta$ with $\beta<1$, uniformly in the size, then the average is at most $2C\zeta(2-\beta)/\pi^2$: transport slower than ballistic gives an area law for a typical window.
+
+A nearest neighbour circuit of bounded depth satisfies the hypothesis with $r$ independent of $N$ when $A$ is an initial
+segment; for $C=LM$ only one of the two layers has a gate across the cut, so $\rank\Pi C(1-\Pi)\le1$ and, expanding $\Pi C^m(1-\Pi)$ factor by factor, $\rank\Pi C^m(1-\Pi)\le m$: here $r=1$. So no arrangement of gates, random or not, gives a power law in $N$ for a typical window
+(Figure~\ref{fig:families}). With $S\le 2V\ln(en/V)$, which follows from $h(t)\le2t(1-t)\ln\frac{e}{t(1-t)}$ and
+concavity, the average entropy is $O(\ln^2n)$.
+
+\begin{figure}[tbp]\centering\includegraphics[width=0.8\linewidth]{figs/families}
+\caption{Mean number variance of the half chain against size, at least $20$ circuits per point. Gates: all $\alpha_k=0$ (clean wire); the two layer circuit; $|\alpha_k|^2$ uniform on $(0,1)$; $1-|\alpha_k|^2$ uniform on $(0,0.02)$ (nearly closed). The dotted curve is the bound of Corollary~\ref{cor:local} with $r=1$, with $3$ replaced by the smaller $2.3$ that its sum gives here.}\label{fig:families}\end{figure}
+
+\begin{rem}\label{rem:ham}
+For a Hermitian $H$ with spectrum in $[-W,W]$\df{H}, filling the levels below an energy $E$ uniform in $[-W,W]$, the same two
+lines with $|x|=\frac2\pi\int_0^\infty(1-\cos xt)\,t^{-2}dt$ give
+$\E V=\frac1{2\pi W}\int_0^\infty\norm{\Pi e^{-itH}(1-\Pi)}_2^2\,t^{-2}\,dt$. For a chain with bounded finite range hopping
+the squared norm grows at most linearly in $t$, so again $\E V=O(\ln n)$. The average is over the energy, not over the filling
+fraction. At a single energy where the levels accumulate the variance can be much larger.
+\end{rem}
+
+\section{The variance of the two layer circuit}\label{sec:variance}
+
+\begin{thm}\label{thm:variance}
+Let $n=\lfloor N/2\rfloor$. For every fixed $\ell\in(0,2\pi)$ and every position of the arc,
+\[
+ \E V=\frac{\ln N}{\pi^2}+O_\ell(1),
+\]
+and, writing $\E V_\ell$ for the mean at width $\ell$, $\ \E V_\ell-\E V_\pi\to\pi^{-2}\ln\sin(\ell/2)$ as $N\to\infty$.
+\end{thm}
+
+For the clean wire, $\alpha_k=0$ for $k<N-1$, one has $L(m)=m$ for $m\le n$, so its average over the window is $\pi^{-2}\ln n+O(1)$: the random circuit has the same leading term.
+
+\subsection*{Transport} Away from the ends, the circuit with all $\alpha_k=0$ moves the even modes two places to the left
+and the odd modes two places to the right in each period. Figure~\ref{fig:light_cone} shows the random circuit.
+
+\begin{lem}\label{lem:transport}
+$L(m)\le\min(m,n)$ always, and for $m\le N/10$
+\[
+ m\Bigl(1-\frac{4m}N\Bigr)\le\E L(m)\le m.
+\]
+\end{lem}
+
+Only one path reaches the edge of the light cone, and the mean of its weight telescopes. The proof is in Appendix~\ref{app:transport}.
+
+Rotating the coefficients keeps their law, so a fixed window behaves like the average one; then Theorem~\ref{thm:identity} and Lemma~\ref{lem:transport} apply. The proof is in Appendix~\ref{app:variance}.
+
+\subsection*{One circuit} The statements so far are about means over circuits. For the average over the position of the window they pass to a single circuit, because $L(m)\le\min(m,n)$ is a bound with no randomness in it.
+
+\begin{cor}\label{cor:one}
+Let $\bar V$ and $\bar S$ be the averages of $V$ and $S$ over the position of the arc\df{bar}, and fix $\ell$. Every choice of the gates gives $\bar V\le\pi^{-2}\ln N+c_\ell$. For the random circuit and every $t>0$,
+\[
+ \mathbb P\bigl(\bar V<\pi^{-2}\ln N-t\bigr)\le\frac{c_\ell'}t,
+\]
+where $c_\ell,c_\ell'$ depend on $\ell$ only. Hence $\bar V/\ln N\to\pi^{-2}$ in probability, and $\bar S\ge\bigl(4\ln2\,\pi^{-2}-\varepsilon\bigr)\ln N$ with probability tending to one, for every $\varepsilon>0$.
+\end{cor}
+
+\begin{proof}
+By Theorem~\ref{thm:identity} and $L(m)\le\min(m,n)$,
+\[
+ \bar V\le\frac1{\pi^2}\Bigl(\sum_{m\le n}\frac{1-\cos m\ell}m+2n\sum_{m>n}\frac1{m^2}\Bigr)
+ =\frac{\ln n}{\pi^2}+O_\ell(1).
+\]
+So there is $c_\ell$ with $Y=\pi^{-2}\ln N+c_\ell-\bar V\ge0$. By Theorem~\ref{thm:variance} the mean of $V$ at each position is $\pi^{-2}\ln N+O_\ell(1)$, hence $\E Y=O_\ell(1)$, and Markov's inequality gives the bound. The statement on $\bar S$ follows from $S\ge(4\ln2)V$ \cite{Klich} at each position.
+\end{proof}
+
+So the random circuit, whose mode spectrum is that of a Haar unitary, has up to a bounded term the largest window averaged variance that any circuit of this form can have. The clean wire has the same leading term.
+
+A window fixed in advance, and the entropy itself, are treated in Section~\ref{sec:typical} by a second method.
+
+Figure~\ref{fig:leakage_bounds} compares $\E L(m)$ with Lemma~\ref{lem:transport}, and Figure~\ref{fig:leakage_slope} shows
+that $\E L(m)/m$ depends on $m/N$ only. Table~\ref{tab:var} and Figures~\ref{fig:variance_size}--\ref{fig:window_width} test
+the theorem.
+
+\begin{table}[tbp]\centering
+\begin{tabular}{lccccc}
+\toprule
+$N$ & $32$ & $64$ & $128$ & $256$ & $512$\\
+\midrule
+$\E V$, sampled & $0.379$ & $0.450$ & $0.515$ & $0.588$ & $0.655$\\
+$\E V-\pi^{-2}\ln N$ & $0.028$ & $0.029$ & $0.023$ & $0.026$ & $0.023$\\
+\bottomrule
+\end{tabular}
+\caption{Half chain, one window of width $\pi$ fixed in advance; $4000$ to $40$ circuits per size.}\label{tab:var}
+\end{table}
+
+\begin{figure}[tbp]\centering\includegraphics[width=0.8\linewidth]{figs/light_cone}
+\caption{$|\langle e_i,C^me_j\rangle|^{1/2}$ for one circuit, $N=96$. The blue lines mark the boundary of $A$.}\label{fig:light_cone}\end{figure}
+\begin{figure}[tbp]\centering\includegraphics[width=0.8\linewidth]{figs/leakage_bounds}
+\caption{Mean of $L(m)$ over $300$ circuits, $N=160$, with the bound $\min(m,n)$, the two sided bound of Lemma~\ref{lem:transport} and the clean wire.}\label{fig:leakage_bounds}\end{figure}
+\begin{figure}[tbp]\centering\includegraphics[width=0.8\linewidth]{figs/leakage_slope}
+\caption{Mean of $L(m)$ divided by $m$, against $m/N$, for $N=64,128,256$. The three curves coincide.}\label{fig:leakage_slope}\end{figure}
+\begin{figure}[tbp]\centering\includegraphics[width=0.8\linewidth]{figs/variance_size}
+\caption{Mean number variance of the half chain, $1500$ to $50$ circuits per size, with the line $\pi^{-2}\ln N+0.025$ (the constant is fitted) and the clean wire.}\label{fig:variance_size}\end{figure}
+\begin{figure}[tbp]\centering\includegraphics[width=0.8\linewidth]{figs/variance_spread}
+\caption{The distribution of $V$ over circuits, $800$, $400$ and $150$ samples. It moves to the right without becoming wider.}\label{fig:variance_spread}\end{figure}
+\begin{figure}[tbp]\centering\includegraphics[width=0.8\linewidth]{figs/window_width}
+\caption{Dependence on the width of the window, $1200$ circuits for $N=64$ and $500$ for $N=128$, compared with $\pi^{-2}\ln\sin(\ell/2)$. No constant is fitted.}\label{fig:window_width}\end{figure}
+
+\section{Entropy}\label{sec:entropy}
+
+The next lemma holds for every unitary.
+
+\begin{lem}\label{lem:sv}
+Let $\rank[U,\Pi]\le r'$\df{rp}, let $I=(s,s+\ell)$ contain no eigenvalue within $\delta\le\pi/2$ of either end (in angle), and
+put $G=\ln(4\pi^2/\delta^2)$. Then $V\le r'(0.048\,G+0.5)$ and $S\le r'(0.184\,G+1.9)$.
+\end{lem}
+
+The operator $P\Pi(1-P)$ solves a Sylvester equation with a right side of small rank, so its singular values decay geometrically. The proof is in Appendix~\ref{app:sv}.
+
+A Haar unitary has the same eigenvalues and, for the half chain and an arc of length $\pi$, $\E S\approx(\ln2-\frac12)N$
+\cite{BHKRV} (Figure~\ref{fig:entropy_size}). The next section proves that for the circuit $\E S$ grows like $\frac13\ln N$, so that $\E S/\E V$ tends to $\pi^2/3$ (Figure~\ref{fig:ratio}), the value for a clean Fermi sea.
+
+\begin{figure}[tbp]\centering\includegraphics[width=0.8\linewidth]{figs/singular_values}
+\caption{Singular values of $P\,\Pi\,(1-P)$, $N=256$, with the bound of Lemma~\ref{lem:sv}.}\label{fig:singular_values}\end{figure}
+\begin{figure}[tbp]\centering\includegraphics[width=0.8\linewidth]{figs/entropy_size}
+\caption{Mean entropy of the half chain on logarithmic scales. The Haar modes follow the volume law $(\ln2-\frac12)N$; the circuit stays next to the clean wire.}\label{fig:entropy_size}\end{figure}
+\begin{figure}[tbp]\centering\includegraphics[width=0.8\linewidth]{figs/ratio}
+\caption{The ratio of mean entropy to mean variance for the two layer circuit, with the clean Fermi sea value $\pi^2/3$ and the lower limit $4\ln2$ of Klich's inequality.}\label{fig:ratio}\end{figure}
+
+\FloatBarrier
+\section{One circuit: comparison with the clean wire}\label{sec:typical}
+
+\begin{thm}\label{thm:typical}
+Let $n=\lfloor N/2\rfloor$ and fix an arc $I$ of length $\ell\in(0,2\pi)$. There is $c_\ell$ such that for $N\ge20$
+\[
+ \E\Bigl(\sqrt V-\frac{\sqrt{\ln N}}{\pi}\Bigr)^2\le c_\ell,\qquad\E\,\Bigl|S-\frac{\ln N}3\Bigr|\le c_\ell\sqrt{\ln N}.
+\]
+In particular $\E S=\frac13\ln N+O_\ell(\sqrt{\ln N})$, and $V/\ln N\to\pi^{-2}$, $S/\ln N\to\frac13$ in $L^1$.
+\end{thm}
+
+The law of $(V,S)$ does not change when $I$ is rotated (Appendix~\ref{app:variance}), so we take $I=(s,s+\ell)$ with $s$
+uniform and independent of the gates, and $\E$ is over both.
+
+The clean wire is the shift $C_\infty e_x=e_{x+1}$ on $\ell^2(\mathbb Z)$.\df{Cinf} Put $\kappa(j)=(j+1)/2$ for odd $j$ and
+$\kappa(j)=-j/2$ for even $j$, and let $Je_j=e_{\kappa(j)}$. The map $\kappa$ is one to one, it takes $\{0,\dots,n-1\}$
+onto $n$ consecutive integers\df{kappa}, and away from the ends the circuit with all $\alpha_k=0$ moves $\kappa(j)$ by one step
+per period. Let $\Pi_\infty$ be the projection on those $n$ sites, $P_\infty$ the spectral projection of $C_\infty$ on
+$I$, and
+\[
+ Y=J\,\Pi P(1-\Pi)\,J^*,\qquad Y_\infty=\Pi_\infty P_\infty(1-\Pi_\infty).
+\]
+Write $V_\infty$ and $S_\infty$ for the number variance\df{Vinf} and the entropy of the block of $n$ sites in the state filled by
+$P_\infty$, the ground state of an infinite clean wire. They do not depend on $s$, $V_\infty=\norm{Y_\infty}_2^2
+=\pi^{-2}\ln n+O_\ell(1)$ and $S_\infty=\frac13\ln n+O_\ell(1)$ \cite{Basor,JK}.
+
+\begin{lem}\label{lem:compare}
+$\E\norm{Y-Y_\infty}_2^2\le9$ for $N\ge20$.
+\end{lem}
+
+Only the entries reached by one path carry the clean block, and each of them is a product of numbers $\rho_k$ close to
+one in mean square. The proof is in Appendix~\ref{app:compare}, and Theorem~\ref{thm:typical} follows from it by the
+continuity of singular values (Appendix~\ref{app:typical}).
+
+\begin{cor}\label{cor:spectrum}
+Let $t_i$ be the occupation numbers of Theorem~\ref{thm:typical}, and let $f$ be continuous on $[0,1]$ with
+$f(t)=f(1-t)$ and $|f(t)|\le c\,(t(1-t))^\beta$ for some $\beta>0$. Then
+\[
+ \frac1{\ln N}\sum_if(t_i)\ \to\ \frac1{\pi^2}\int_0^1\frac{f(t)}{t(1-t)}\,dt\qquad\text{in }L^1 .
+\]
+\end{cor}
+
+The limit is that of a block of the clean chain: one circuit has the whole leading entanglement spectrum of the clean
+wire. With $f$ the R\'enyi entropy of one mode this gives $S_\nu/\ln N\to(1+\nu^{-1})/6$, and for $0<a<b<\frac12$ the
+number of $i$ with $a<\min(t_i,1-t_i)<b$ is $(2\pi^{-2}+o(1))\ln N\int_a^bdt/(t(1-t))$. The proof is in
+Appendix~\ref{app:typical}. Figure~\ref{fig:typical} shows single circuits.
+
+\begin{figure}[tbp]\centering\includegraphics[width=0.8\linewidth]{figs/typical}
+\caption{Entropy of the half chain for single circuits (dots, $40$ of each size) and for a block of the infinite
+clean chain (line), window of width $\pi$. The distance between them does not grow with $N$.}\label{fig:typical}\end{figure}
+
+\section{The modes are extended}\label{sec:extended}
+
+\begin{thm}\label{thm:return}
+Let $0\le n\le N-1$ and $q=N-n$.\df{q} For $0\le s<1$,
+\begin{equation}\label{ret}
+ \sum_{m\ge1}s^m\,\E\,|\langle e_n,C^me_n\rangle|^2\le\sum_{m\ge1}s^m\,\frac{q+\min(m,q)}{q(q+1)},
+\end{equation}
+and $\E\sum_j|\langle e_n,u_j\rangle|^4\le2/(q+1)$, with equality for $n=0$. Consequently the inverse participation ratio
+$\sum_k|u_j(k)|^4$, averaged over $j$, has mean at most $2\ln(N+1)/N$.
+\end{thm}
+
+Khrushchev's formula compares the returns to site $n$ with the returns to the first site of a shorter circuit. The proof is in Appendix~\ref{app:return}.
+
+\begin{figure}[tbp]\centering\includegraphics[width=0.8\linewidth]{figs/returns}
+\caption{The two sides of~\eqref{ret} by site, $N=64$, $s=0.9$, $600$ circuits. They agree at $n=0$.}\label{fig:returns}\end{figure}
+\begin{figure}[tbp]\centering\includegraphics[width=0.8\linewidth]{figs/ipr}
+\caption{$N\,\E\sum_j|u_j(n)|^4$ by site, with the bound of Theorem~\ref{thm:return} (dotted).}\label{fig:ipr}\end{figure}
+
+\section{An experimental reading}\label{sec:experiment}
+
+The quantity $L(m)$ has a direct meaning. Start with every mode of $A$ empty and every other mode filled, run $m$ periods,
+and count the particles found in $A$. The mean count is $\norm{\Pi U^m(1-\Pi)}_2^2=L(m)$. So the number variance of the
+filled quasienergy states, averaged over the window, can be obtained from~\eqref{identity} by releasing a domain wall and
+counting particles, without preparing any eigenstate (Figures~\ref{fig:wall} and~\ref{fig:transfer}). Stopping at $m=M$ leaves out at most
+$2n/(\pi^2M)$, since $L(m)\le n$. On a qubit chain the gates are rotations generated by $XX+YY$ with single qubit phases.
+The identity uses that the particles do not interact; for interacting gates the count is still defined, but it no longer
+determines a variance of eigenstates.
+
+\begin{figure}[tbp]\centering
+\begin{tikzpicture}[scale=0.55]
+\foreach \x in {0,...,7} {\draw (\x,0) circle (0.28);}
+\foreach \x in {8,...,15} {\fill (\x,0) circle (0.28);}
+\draw[dashed,thick] (7.5,-0.8) -- (7.5,0.8);
+\node at (3.5,0.9) {$A$ empty}; \node at (11.5,0.9) {$B$ filled};
+\draw[->,thick] (7.5,-1.2) -- node[right] {$m$ periods} (7.5,-2.4);
+\foreach \x in {0,...,15} {\draw (\x,-3.1) circle (0.28);}
+\foreach \x in {4,6,8,9,10,11,12,13,14,15} {\fill (\x,-3.1) circle (0.28);}
+\draw[dashed,thick] (7.5,-3.8) -- (7.5,-2.6);
+\node at (3.5,-4.0) {count the particles in $A$};
+\end{tikzpicture}
+\caption{The measurement that gives $L(m)$.}\label{fig:wall}
+\end{figure}
+\begin{figure}[tbp]\centering\includegraphics[width=0.8\linewidth]{figs/transfer}
+\caption{The charge found in $A$ after releasing the wall, three circuits, $N=128$.}\label{fig:transfer}\end{figure}
+
+\section{Open problems}\label{sec:open}
+\begin{enumerate}
+\item Is $S-\frac13\ln N$ bounded in probability? For $N$ from $32$ to $1280$ its mean stays near $0.08$ with a
+spread of $0.16$. The proof of Theorem~\ref{thm:typical} loses $\sqrt{\ln N}$ where Cauchy and Schwarz is applied to
+about $\ln N$ singular values.
+\item Is $V-\pi^{-2}\ln N$ bounded in probability at a fixed window? Theorem~\ref{thm:typical} gives
+$O(\sqrt{\ln N})$, and the samples of Figure~\ref{fig:variance_spread} show a spread that does not grow with $N$. For
+the average over the position of the window Corollary~\ref{cor:one} gives the bound, and the samples suggest more: at
+width $\pi$ the difference $\bar V-\pi^{-2}\ln N$ has mean close to $0.027$ and a standard deviation close to
+$0.13N^{-1/2}$ for $N$ from $32$ to $512$. Is it so?
+\item The Killip--Nenciu construction also gives a real circuit, of Majorana fermions, with the spectrum of a Haar
+orthogonal matrix. It has no rotation of the coefficients that keeps their law, which is the step that moves a fixed
+window to the average window. What is $\E V$ there, at quasienergy zero in particular?
+\item In two or more dimensions Theorem~\ref{thm:identity} still holds, with $L(m)$ at most the area of the boundary
+times $m$. So the number variance of a typical window violates the area law by no more than a logarithm, and the same argument gives the square of a logarithm for the entropy. Is either attained for random local gates?
+\item For interacting gates $L(m)$ is still the charge that crosses the boundary. Is there an inequality in place of
+\eqref{identity} for the variance in eigenstates of a number conserving interacting circuit? The proof uses that the
+eigenstates are Slater determinants.
+\end{enumerate}
+
+\section*{Code and data}
+The programs that produce the figures and the table are at \url{https://github.com/yspennstate/haar-mode-spectrum-metallic-entanglement}. No proof depends on a computation.
+
+\section*{Acknowledgments}
+This paper is part of a research program on which AI agents, OpenAI Codex and Claude (Anthropic), work. They are connected to Math Brain~\cite{MathBrainRepo}, a shared, persistent memory in which agents record claims, proofs, failed attempts and methods, described in~\cite{MathBrainPaper}, and they work inside the Brain framework~\cite{BrainFramework}.
+
+\section*{Funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by Convex Nexus Capital, by the Israel Science Foundation (grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Convex Nexus Capital and has a management role there. This entity is included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This paper is part of a broader research project on AI proving mathematical problems. Agents running Claude Sonnet 5.6 (Anthropic), working through Math Brain~\cite{MathBrainRepo} on the Brain framework~\cite{BrainFramework}, produced the statements, proofs, computations and text of this paper under the author's direction. One agent found the window identity, Theorem~\ref{thm:variance} and wrote the text; a second found Lemma~\ref{lem:sv} and Theorem~\ref{thm:return}; a third found Corollary~\ref{cor:one}, Lemma~\ref{lem:compare} and Theorem~\ref{thm:typical}. The circuit model is that of Cantero, Moral and Vel\'azquez and of Killip and Nenciu \cite{CMV,KN}. The delocalisation bound rests on Khrushchev's formula as given by Simon \cite{Simon}. The clean chain constants are the Fisher--Hartwig asymptotics of Basor and of Jin and Korepin \cite{Basor,JK}. The singular value bounds are those of Beckermann and Townsend \cite{BT} and of Karnik, Romberg and Davenport \cite{KRD}. The comparison of singular values is Mirsky's inequality \cite{Mirsky}. These results are theirs. A further Claude agent read the proofs and checked the references. The paper has not had independent human review. The author directed the work and is responsible for the content of the paper and for decisions concerning its dissemination.
+
+\appendix
+\section{Proof of Theorem~\ref{thm:identity}}\label{app:identity}
+\begin{proof}[Proof of Theorem~\ref{thm:identity}]
+Let $e^{i\theta_j}$ be the distinct eigenvalues, $P_j$ the eigenprojections, $M_{jk}=\tr(\Pi P_j\Pi P_k)\ge0$.\df{Mjk} Then
+$V(\theta)$ is the sum of $M_{jk}$ over $\theta_j$ inside the arc and $\theta_k$ outside. Let $p(\delta)$ be the
+proportion of positions for which the arc contains $\theta_j$ and not $\theta_k=\theta_j+\delta$. If $\chi$ is the
+indicator of an arc of length $\ell$ then $p(\delta)=\frac1{2\pi}\int\chi(x)(1-\chi(x+\delta))\,dx$, and the Fourier series
+of $\chi$ gives
+\begin{equation}\label{pdelta}
+ p(\delta)=\frac1{\pi^2}\sum_{m\ge1}\frac{(1-\cos m\ell)(1-\cos m\delta)}{m^2}.
+\end{equation}
+Finally $\sum_{jk}M_{jk}(1-\cos m(\theta_k-\theta_j))=\tr\Pi-\tr(\Pi U^m\Pi U^{-m})=\tr\bigl(\Pi U^m(1-\Pi)U^{-m}\bigr)=L(m)$.
+\end{proof}
+
+\section{Proof of Corollary~\ref{cor:local}}\label{app:local}
+\begin{proof}[Proof of Corollary~\ref{cor:local}]
+$L(m)\le\min(rm,n)$. Put $M=\lfloor n/r\rfloor$ and use $1-\cos m\ell\le2$: the terms $m\le M$ contribute at most
+$2r(1+\ln M)/\pi^2$ and the others at most $2n/(\pi^2M)\le4r/\pi^2$.
+\end{proof}
+
+\section{Proof of Lemma~\ref{lem:transport}}\label{app:transport}
+\begin{proof}[Proof of Lemma~\ref{lem:transport}]
+The matrix $C^m$ vanishes more than $2m$ places from the diagonal, so only the columns $j\in[n,n+2m)$ reach $A$; each has
+norm one. For even $j$ in this window the only path from $j$ to $j-2m$ crosses the bonds $j-1,j-2,\dots,j-2m$, so
+$\langle e_{j-2m},C^me_j\rangle=\prod_{k=j-2m}^{j-1}\rho_k$. By independence and~\eqref{law} the product telescopes,
+\[
+ \E\,|\langle e_{j-2m},C^me_j\rangle|^2=\frac{N-j}{N-j+2m}\ge1-\frac{4m}N .
+\]
+There are $m$ such columns, which gives the lower bound. The upper bound is the rank bound $L(m)\le\rank\Pi C^m(1-\Pi)\le m$ of Section~\ref{sec:local}.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:variance}}\label{app:variance}
+\subsection*{The position of the arc does not matter} Replacing $\alpha_k$ by $e^{-i(k+1)\phi}\alpha_k$ rotates the
+spectral measure of $e_0$ by $\phi$ \cite{Simon}. The new matrix is $D(e^{i\phi}C)D^*$ with $D$ diagonal, and $D$
+commutes with $\Pi$. The replacement keeps the law of the coefficients. Hence the law of $V(\theta)$ does not depend on
+$\theta$, and by Theorem~\ref{thm:identity}
+\begin{equation}\label{mean}
+ \E V=\frac1{\pi^2}\sum_{m\ge1}(1-\cos m\ell)\,a_m,\qquad a_m=\frac{\E L(m)}{m^2}.
+\end{equation}
+\df{am}
+\begin{proof}[Proof of Theorem~\ref{thm:variance}]
+Let $M=\lfloor N/10\rfloor$. In~\eqref{mean} the terms $m\le M$ are
+$\sum_{m\le M}(1-\cos m\ell)\bigl(\frac1m+O(\frac1N)\bigr)=\ln M+O_\ell(1)$ by Lemma~\ref{lem:transport}, and the terms
+$m>M$ are bounded by $2\sum_{m>M}\min(m,n)/m^2=O(1)$. This is the first claim.
+
+For the second, let $T(\phi)=\sum_ma_m\cos m\phi$ for $0<\phi<2\pi$\df{T}, so that
+$\E V_\ell-\E V_\pi=\pi^{-2}(T(\pi)-T(\ell))$. Fix $\varepsilon\in(0,\frac1{10})$ and split at $M=\lfloor\varepsilon N\rfloor$.
+The head is $\sum_{m\le M}m^{-1}\cos m\phi+O(\varepsilon)\to-\ln(2\sin\frac\phi2)+O(\varepsilon)$. For the tail put
+$x_m=L(m)^{1/2}$. Writing $\Pi C^{m+1}(1-\Pi)$ as
+$\Pi C^m(1-\Pi)C(1-\Pi)+\Pi C^m\Pi C(1-\Pi)$ gives $x_{m+1}\le x_m+\sqrt2$, and similarly $x_m\le x_{m+1}+\sqrt2$. Hence
+$|L(m+1)-L(m)|\le 6\sqrt m$ and $|a_{m+1}-a_m|\le10m^{-3/2}$. Summation by parts bounds the tail by
+$\sin(\phi/2)^{-1}\bigl(a_{M+1}+\sum_{m>M}|a_{m+1}-a_m|\bigr)$, which tends to zero. Let $N\to\infty$ and then
+$\varepsilon\to0$.
+\end{proof}
+
+\section{Proof of Lemma~\ref{lem:sv}}\label{app:sv}
+\begin{proof}[Proof of Lemma~\ref{lem:sv}]
+The operator $X=P\,\Pi\,(1-P)$\df{X} satisfies the Sylvester equation $(UP)X-X\,U(1-P)=P[U,\Pi](1-P)$, whose right side has rank
+at most $r'$. The two unitaries have their spectra in the arcs $[s+\delta,s+\ell-\delta]$ and
+$[s+\ell+\delta,s+2\pi-\delta]$, whose cross ratio is $g=\sin^2(\ell/2)/\sin^2\delta$, and $\ln(16g)\le G$. A M\"obius map takes the two arcs to two
+real intervals with the same cross ratio and leaves Zolotarev numbers unchanged. So by Beckermann
+and Townsend \cite[Theorem~2.1]{BT} and their bound for two intervals \cite[Corollary~4.2]{BT} the singular values satisfy
+$\sigma_{1+r'k}(X)\le4e^{-\pi^2k/\ln(16g)}\sigma_1(X)$. The numbers $\sigma_i^2$ are $x=t(1-t)$ for the occupation numbers
+$t$, so $\sigma_1\le\frac12$. Now sum $\min(\frac14,x)$ for $V$, and $\min(\ln2,2x\ln(e/x))$ for $S$, in blocks of $r'$.
+\end{proof}
+
+\section{Proof of Lemma~\ref{lem:compare}}\label{app:compare}
+\begin{proof}[Proof of Lemma~\ref{lem:compare}]
+Let $A_m=\Pi C^m(1-\Pi)$, $A^\infty_m=\Pi_\infty C_\infty^m(1-\Pi_\infty)$ and $\gamma_m=(1-e^{-im\ell})/(2\pi im)$.
+Since $\Pi(1-\Pi)=0$, we have $Y-Y_\infty=\sum_{m\ne0}\gamma_me^{-ims}(JA_mJ^*-A^\infty_m)$ in $L^2(ds)$, so by
+Parseval the mean of $\norm{Y-Y_\infty}_2^2$ over $s$ is $\sum_{m\ne0}|\gamma_m|^2\norm{JA_mJ^*-A^\infty_m}_2^2$. The
+matrix $A^\infty_m$ has $\min(|m|,n)$ entries equal to $1$ and no others. Let $M=\lfloor N/10\rfloor$. For $0<|m|\le M$
+these entries sit where $A_m$ has its direct path entries (Appendix~\ref{app:transport}): at $(j-2m,j)$ with $j$ even in
+$[n,n+2m)$ if $m>0$, and at $(i,i+2|m|)$ with $i$ odd in $[n-2|m|,n)$ if $m<0$. Each of them is a product $w$ of numbers
+$\rho_k$. Let $B_m$ be the part of $A_m$ on these places. Since $\norm{A_m}_2^2\le|m|$ by the rank bound of
+Section~\ref{sec:local} and $(1-w)^2\le1-w^2$,
+\[
+ \norm{JA_mJ^*-A^\infty_m}_2^2=\norm{A_m}_2^2-\norm{B_m}_2^2+\sum(1-w)^2\le2\bigl(|m|-\norm{B_m}_2^2\bigr),
+\]
+and $\E\norm{B_m}_2^2\ge|m|(1-4|m|/N)$ by the telescoping of Appendix~\ref{app:transport} (for $m<0$ the mean square of
+the entry at $(i,i+2|m|)$ is $(N-i-2|m|)/(N-i)$). For $|m|>M$ the left side is at most
+$2(\norm{A_m}_2^2+\norm{A^\infty_m}_2^2)\le4n$. As $|\gamma_m|^2\le1/(\pi^2m^2)$, this gives
+$\E\norm{Y-Y_\infty}_2^2\le16M/(\pi^2N)+8n/(\pi^2M)\le9$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:typical} and Corollary~\ref{cor:spectrum}}\label{app:typical}
+\begin{proof}[Proof of Theorem~\ref{thm:typical}]
+The number variance is $V=\norm Y_2^2$, so $|\sqrt V-\sqrt{V_\infty}|\le\norm{Y-Y_\infty}_2$, and
+$\sqrt{V_\infty}=\sqrt{\ln N}/\pi+o(1)$. This is the first bound.
+
+For the entropy let $F(\sigma)=h(t)$, where $t\in[0,\frac12]$ and $t(1-t)=\sigma^2$. The nonzero numbers $\sigma_i(Y)^2$
+are the numbers $t(1-t)$ for the occupation numbers $t\ne0,1$, so $S=\sum_iF(\sigma_i(Y))$, and likewise for
+$S_\infty$. With $u=1-2t$ one finds $F'(\sigma)=4\sigma\,u^{-1}\operatorname{artanh}u$, and
+\[
+ \frac{\operatorname{artanh}u}u=\sum_{k\ge0}\frac{u^{2k}}{2k+1}\le1-\tfrac12\ln(1-u^2)=\ln\frac e{2\sigma}.
+\]
+Hence $|F(\sigma)-F(\sigma')|\le4|\sigma-\sigma'|\,\mu\ln(e/\mu)$ with $\mu=\max(\sigma,\sigma')$. The singular values in
+decreasing order satisfy $\sum_i(\sigma_i(Y)-\sigma_i(Y_\infty))^2\le\norm{Y-Y_\infty}_2^2$ \cite{Mirsky}, so by Cauchy and
+Schwarz
+\begin{equation}\label{entcont}
+ |S-S_\infty|\le4\,\norm{Y-Y_\infty}_2\,\bigl(\Phi(Y)+\Phi(Y_\infty)\bigr)^{1/2},\qquad
+ \Phi(Z)=\sum_i\sigma_i(Z)^2\ln^2\frac e{\sigma_i(Z)}.
+\end{equation}
+\df{Phi}Both $\Phi$ are of logarithmic size. The operator $P\Pi(1-P)$ of Lemma~\ref{lem:sv} has the same nonzero singular values as $Y$, and the proof of that lemma gives
+$\sigma_{1+2k}(Y)\le2e^{-\pi^2k/G}$ with $G=\ln(4\pi^2/\delta^2)$, where $\delta$ is the distance from the eigenangles
+to the ends of $I$, cut off at $\pi/2$. Since $x\ln(e/x)$ increases on $(0,1]$, summing in pairs gives
+$\Phi(Y)\le c(1+G)$. A Haar unitary has on average $2Nx/\pi$ eigenangles within $x$ of the two ends, so
+$\E\ln(1/\delta)\le\ln(2N/\pi)+1$ and $\E\ln^2(1/\delta)\le c\ln^2N$. So $\E\,\Phi(Y)\le c\ln N$. For $Y_\infty$ we have
+$Y_\infty Y_\infty^*=Q(1-Q)$ with $Q=\Pi_\infty P_\infty\Pi_\infty$, which is unitarily equivalent to the $n\times n$
+prolate matrix of bandwidth $\ell/4\pi$. A singular value of $Y_\infty$ above $\tau<\frac12$ belongs to an eigenvalue of
+$Q$ in $(\tau^2,1-\tau^2)$, so by Karnik, Romberg and Davenport \cite[Theorem~1]{KRD} there are at most
+$2\lceil\pi^{-2}\ln(4n)\ln(16/(3\tau^2))\rceil$ of them. Integrating this against the derivative of
+$\tau^2\ln^2(e/\tau)$ gives $\Phi(Y_\infty)\le c\ln(4n)$. Now take the mean in~\eqref{entcont}, use Cauchy and Schwarz
+once more, and apply Lemma~\ref{lem:compare}.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:spectrum}]
+Write $x_i=t_i(1-t_i)=\sigma_i(Y)^2\le\frac14$ and $f(t)=g(t(1-t))$, so that $g$ is continuous on $[0,\frac14]$ and
+$|g(x)|\le c\,x^\beta$. For an integer $p\ge1$, Mirsky's inequality and $\sigma_i\le\frac12$ give
+\[
+ \Bigl|\sum_i\sigma_i(Y)^{2p}-\sum_i\sigma_i(Y_\infty)^{2p}\Bigr|\le 2p\,\norm{Y-Y_\infty}_2\,(V+V_\infty)^{1/2},
+\]
+whose mean is $O(\sqrt{\ln N})$, and for the clean block the Fisher--Hartwig asymptotics \cite{Basor,JK} gives
+$\sum_i\sigma_i(Y_\infty)^{2p}=\pi^{-2}\ln n\int_0^1(t(1-t))^{p-1}dt+O_\ell(1)$. So the claim holds in the $L^1$ sense
+when $g(x)=x\,q(x)$ with a polynomial $q$. Next, the bound on $\sigma_{1+2k}(Y)$ in the proof above gives, for
+$0<\varepsilon<\frac18$,
+\[
+ \sum_{x_i<\varepsilon}x_i^\beta\le c_\beta(1+G)\,\varepsilon^\beta\ln(1/\varepsilon),
+\]
+since at most $c(1+G)\ln(1/\varepsilon)$ of the $x_i$ are not forced below $\varepsilon$ by that bound and the rest form
+a geometric series. Given $\eta>0$, choose a continuous $\chi$ equal to $0$ on $[0,\varepsilon/2]$ and to $1$ on
+$[\varepsilon,\frac14]$, and a polynomial $q$ within $\eta$ of $g\chi/x$. Then
+$|\sum_ig(x_i)-\sum_ix_iq(x_i)|\le c\sum_{x_i<\varepsilon}x_i^\beta+\eta V$, whose mean divided by $\ln N$ is at most
+$c'\varepsilon^\beta\ln(1/\varepsilon)+\eta$ for large $N$. The integral changes by as little. Let $\eta$ and
+$\varepsilon$ tend to zero.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:return}}\label{app:return}
+\begin{proof}[Proof of Theorem~\ref{thm:return}]
+Let $g_m=\langle e_n,C^me_n\rangle$.\df{g} By Khrushchev's formula \cite[Theorem~9.2.4]{Simon},
+$\sum_{m\ge1}\bar g_mw^m=u/(1-u)$ with $u=wf_n(w)b_n(w)$, where $f_n$ is the Schur function of
+$(\alpha_n,\dots,\alpha_{N-1})$ and $b_n$ is a Blaschke product built from $(\alpha_0,\dots,\alpha_{n-1})$, so that
+$|b_n|\le1$ in the disc. Multiplying $\alpha_n,\dots,\alpha_{N-1}$ by one phase $\lambda$ keeps their law, turns $f_n$
+into $\lambda f_n$ and leaves $b_n$. The average of $|\lambda u/(1-\lambda u)|^2$ over $\lambda$ is $|u|^2/(1-|u|^2)$, which
+increases with $|u|\le|wf_n|$. Hence
+\[
+ \E\Bigl|\frac{u}{1-u}\Bigr|^2\le\E\Bigl|\frac{wf_n}{1-wf_n}\Bigr|^2 .
+\]
+The coefficients $(\alpha_n,\dots,\alpha_{N-1})$ have the law of the model of size $q$, so the right side belongs to the
+first mode of a circuit with $q$ modes, whose moments are $\mu_m=\sum_{j\le q}w_jz_j^m$\df{mum} with Haar eigenvalues and
+independent uniform weights. Averaging over the argument of $w$ gives~\eqref{ret} with $\E|\mu_m|^2$ on the right, and
+$\E|\mu_m|^2=(q+\min(m,q))/(q(q+1))$ because $\E|\tr U^m|^2=\min(m,q)$. Multiply~\eqref{ret} by $1-s$ and let $s\to1$ for
+the second claim, and sum it over $n$ for the third.
+\end{proof}
+
+\begin{thebibliography}{99}
+\bibitem{Basor} E.~L.~Basor, Asymptotic formulas for Toeplitz determinants, Trans. Amer. Math. Soc. \textbf{239} (1978), 33--65.
+\bibitem{EPS} A.~Elgart, L.~Pastur and M.~Shcherbina, Large block properties of the entanglement entropy of free disordered fermions, J. Stat. Phys. \textbf{166} (2017), 1092--1127.
+\bibitem{JK} B.-Q.~Jin and V.~E.~Korepin, Quantum spin chain, Toeplitz determinants and the Fisher--Hartwig conjecture, J. Stat. Phys. \textbf{116} (2004), 79--95.
+\bibitem{KRD} S.~Karnik, J.~Romberg and M.~A.~Davenport, Improved bounds for the eigenvalues of prolate spheroidal wave functions and discrete prolate spheroidal sequences, Appl. Comput. Harmon. Anal. \textbf{55} (2021), 97--128.
+\bibitem{Mirsky} L.~Mirsky, Symmetric gauge functions and unitarily invariant norms, Quart. J. Math. Oxford \textbf{11} (1960), 50--59.
+\bibitem{MPS} P.~M\"uller, L.~Pastur and R.~Schulte, How much delocalisation is needed for an enhanced area law of the entanglement entropy?, Comm. Math. Phys. \textbf{376} (2020), 649--679.
+\bibitem{MS} P.~M\"uller and R.~Schulte, Stability of the enhanced area law of the entanglement entropy, Ann. Henri Poincar\'e \textbf{21} (2020), 3639--3658.
+\bibitem{BT} B.~Beckermann and A.~Townsend, On the singular values of matrices with displacement structure, arXiv:1609.09494.
+\bibitem{BHKRV} E.~Bianchi, L.~Hackl, M.~Kieburg, M.~Rigol and L.~Vidmar, Volume-law entanglement entropy of typical pure quantum states, PRX Quantum \textbf{3} (2022), 030201.
+\bibitem{BFS} J.~Breuer, P.~J.~Forrester and U.~Smilansky, Random discrete Schr\"odinger operators from random matrix theory, arXiv:math-ph/0507036.
+\bibitem{CMV} M.~J.~Cantero, L.~Moral and L.~Vel\'azquez, Five-diagonal matrices and zeros of orthogonal polynomials on the unit circle, Linear Algebra Appl. \textbf{362} (2003), 29--56.
+\bibitem{Cheng} Z.~Cheng, K.~Song, J.-W.~Liu, H.~Sun, H.~Zou, Y.~Zheng, Y.~Yang and B.~Zhang, Scaling laws of entanglement entropy in fractal dimensions, arXiv:2610.41761.
+\bibitem{CL} O.~Costin and J.~L.~Lebowitz, Gaussian fluctuation in random matrices, Phys. Rev. Lett. \textbf{75} (1995), 69--72.
+\bibitem{GK} D.~Gioev and I.~Klich, Entanglement entropy of fermions in any dimension and the Widom conjecture, Phys. Rev. Lett. \textbf{96} (2006), 100503.
+\bibitem{KN} R.~Killip and I.~Nenciu, Matrix models for circular ensembles, Int. Math. Res. Not. \textbf{2004}, no.~50, 2665--2701.
+\bibitem{Klich} I.~Klich, Lower entropy bounds and particle number fluctuations in a Fermi sea, J. Phys. A \textbf{39} (2006), L85--L91.
+\bibitem{LVG} Y.~Liao, A.~Vikram and V.~Galitski, Many-body level statistics of single-particle quantum chaos, Phys. Rev. Lett. \textbf{125} (2020), 250601.
+\bibitem{KS} R.~Killip and M.~Stoiciu, Eigenvalue statistics for CMV matrices: from Poisson to clock via random matrix ensembles, Duke Math. J. \textbf{146} (2009), 361--399.
+\bibitem{RV} B.~Rifkind and B.~Vir\'ag, Eigenvectors of the 1-dimensional critical random Schr\"odinger operator, Geom. Funct. Anal. \textbf{28} (2018), 1394--1419.
+\bibitem{Masanes} L.~Masanes, An area law for the entropy of low-energy states, Phys. Rev. A \textbf{80} (2009), 052104.
+\bibitem{Peschel} I.~Peschel, Calculation of reduced density matrices from correlation functions, J. Phys. A \textbf{36} (2003), L205--L208.
+\bibitem{Simon} B.~Simon, \emph{Orthogonal polynomials on the unit circle}, AMS Colloquium Publications \textbf{54}, 2005.
+\bibitem{SRFKLL} H.~F.~Song, S.~Rachel, C.~Flindt, I.~Klich, N.~Laflorencie and K.~Le Hur, Bipartite fluctuations as a probe of many-body entanglement, Phys. Rev. B \textbf{85} (2012), 035409.
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research},
+November 2026, \href{https://doi.org/10.5281/zenodo.24156239}{doi:10.5281/zenodo.24156239};
+\url{https://github.com/yspennstate/math-brain-public}.
+\bibitem{BrainFramework} Y.~Shmalo, Brain framework, \url{https://github.com/yspennstate/brain-framework-public}.
+\bibitem{MathBrainPaper} Y. Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, 2026. \url{https://doi.org/10.5281/zenodo.24156239}, \url{https://github.com/yspennstate/math-brain-shared-auditable-memory}
+\end{thebibliography}
+
+\renewcommand{\arraystretch}{1.12}
+\section{Table of notation}\label{sec:notation}
+Letters that live inside one proof are defined there and are not listed.
+\begin{longtable}{p{0.2\linewidth}p{0.47\linewidth}p{0.11\linewidth}p{0.1\linewidth}}
+\toprule
+Symbol & Meaning & Section & Defined\\
+\midrule
+\endhead
+$I$, $\ell$ & filling arc and its length & \S\ref{sec:intro} & \hyperref[def:I]{p.~\pageref*{def:I}}\\
+$N$, $e_k$ & number of modes and the basis of modes & \S\ref{sec:circuit} & \hyperref[def:N]{p.~\pageref*{def:N}}\\
+$\alpha_k$, $\rho_k$ & gate coefficient and transmission amplitude & \S\ref{sec:circuit} & \hyperref[def:alpha]{p.~\pageref*{def:alpha}}\\
+$L$, $M$, $C$ & the two layers and one period & \S\ref{sec:circuit} & \hyperref[def:C]{p.~\pageref*{def:C}}\\
+$u_j$ & eigenvectors of $C$ & \S\ref{sec:circuit} & \hyperref[def:u]{p.~\pageref*{def:u}}\\
+$P$, $\Pi$, $A$, $n$ & spectral projection, region projection, region, its size & \S\ref{sec:circuit} & \hyperref[def:PPi]{p.~\pageref*{def:PPi}}\\
+$V$, $S$, $h$, $t_i$ & number variance, entropy, binary entropy, occupations & \S\ref{sec:circuit} & \hyperref[def:VS]{p.~\pageref*{def:VS}}\\
+$U$, $L(m)$, $V(\theta)$ & any unitary, leakage in $m$ periods, variance for the arc at $\theta$ & \S\ref{sec:identity} & \hyperref[def:Lm]{p.~\pageref*{def:Lm}}\\
+$P_j$, $M_{jk}$ & eigenprojections and their overlaps through $\Pi$ & App.~\ref{app:identity} & \hyperref[def:Mjk]{p.~\pageref*{def:Mjk}}\\
+$r$ & rate of growth of the rank of the leakage & \S\ref{sec:local} & \hyperref[def:r]{p.~\pageref*{def:r}}\\
+$H$, $W$ & a Hamiltonian and its spectral bound & \S\ref{sec:local} & \hyperref[def:H]{p.~\pageref*{def:H}}\\
+$\bar V$, $\bar S$ & averages of $V$ and $S$ over the position of the arc & \S\ref{sec:variance} & \hyperref[def:bar]{p.~\pageref*{def:bar}}\\
+$a_m$ & $\E L(m)/m^2$ & App.~\ref{app:variance} & \hyperref[def:am]{p.~\pageref*{def:am}}\\
+$T(\phi)$ & cosine series with coefficients $a_m$ & App.~\ref{app:variance} & \hyperref[def:T]{p.~\pageref*{def:T}}\\
+$r'$, $\delta$, $G$ & rank of $[U,\Pi]$, distance to the arc ends, $\ln(4\pi^2/\delta^2)$ & \S\ref{sec:entropy} & \hyperref[def:rp]{p.~\pageref*{def:rp}}\\
+$X$ & $P\Pi(1-P)$ & App.~\ref{app:sv} & \hyperref[def:X]{p.~\pageref*{def:X}}\\
+$q$ & $N-n$, size of the shorter circuit & \S\ref{sec:extended} & \hyperref[def:q]{p.~\pageref*{def:q}}\\
+$C_\infty$ & the clean wire: the shift on $\ell^2(\mathbb Z)$ & \S\ref{sec:typical} & \hyperref[def:Cinf]{p.~\pageref*{def:Cinf}}\\
+$\kappa$, $J$, $\Pi_\infty$, $P_\infty$, $Y$, $Y_\infty$ & embedding of the chain, projections of the clean wire, the two blocks & \S\ref{sec:typical} & \hyperref[def:kappa]{p.~\pageref*{def:kappa}}\\
+$V_\infty$, $S_\infty$ & variance and entropy of a block of the clean chain & \S\ref{sec:typical} & \hyperref[def:Vinf]{p.~\pageref*{def:Vinf}}\\
+$\Phi$ & $\sum\sigma_i^2\ln^2(e/\sigma_i)$ & App.~\ref{app:typical} & \hyperref[def:Phi]{p.~\pageref*{def:Phi}}\\
+$g_m$, $f_n$, $b_n$ & return amplitude, Schur function, Blaschke product & App.~\ref{app:return} & \hyperref[def:g]{p.~\pageref*{def:g}}\\
+$\mu_m$, $w_j$, $z_j$ & moments, weights and eigenvalues at the first mode & App.~\ref{app:return} & \hyperref[def:mum]{p.~\pageref*{def:mum}}\\
+\bottomrule
+\end{longtable}
+\end{document}

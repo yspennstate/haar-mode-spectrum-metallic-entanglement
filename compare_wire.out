@@ -1,0 +1,7 @@
+N=32 reps=600 |Y-Yinf|^2 mean 0.248 max 0.395 | S-Sinf mean -0.416 sd 0.163 | Sinf-lnN/3 0.4950 | Phi 1.549 Phiinf 2.049 | sqrtV-sqrtVinf mean -0.101 sd 0.047 | worst ratio 0.314
+N=64 reps=400 |Y-Yinf|^2 mean 0.248 max 0.395 | S-Sinf mean -0.418 sd 0.159 | Sinf-lnN/3 0.4950 | Phi 1.839 Phiinf 2.343 | sqrtV-sqrtVinf mean -0.094 sd 0.041 | worst ratio 0.219
+N=128 reps=200 |Y-Yinf|^2 mean 0.250 max 0.375 | S-Sinf mean -0.408 sd 0.156 | Sinf-lnN/3 0.4950 | Phi 2.145 Phiinf 2.636 | sqrtV-sqrtVinf mean -0.086 sd 0.037 | worst ratio 0.211
+N=256 reps=80 |Y-Yinf|^2 mean 0.252 max 0.401 | S-Sinf mean -0.439 sd 0.163 | Sinf-lnN/3 0.4950 | Phi 2.406 Phiinf 2.930 | sqrtV-sqrtVinf mean -0.088 sd 0.036 | worst ratio 0.180
+Renyi order 0.5: integral / pi^2 = 0.49983, (1 + 1/nu)/6 = 0.50000
+Renyi order 2: integral / pi^2 = 0.25000, (1 + 1/nu)/6 = 0.25000
+Renyi order 5: integral / pi^2 = 0.20000, (1 + 1/nu)/6 = 0.20000

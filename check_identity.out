@@ -1,0 +1,18 @@
+(I) one circuit of each kind, N = 48: series (4000 terms) against quadrature over 4000 starts
+  Haar spectrum (Killip-Nenciu)  ell 3.14  series 0.3776  quadrature 0.3778
+  Haar spectrum (Killip-Nenciu)  ell 1.10  series 0.3139  quadrature 0.3141
+  clean                          ell 3.14  series 0.5059  quadrature 0.5062
+  clean                          ell 1.10  series 0.4401  quadrature 0.4404
+  uniform random |a|^2           ell 3.14  series 0.1528  quadrature 0.1528
+  uniform random |a|^2           ell 1.10  series 0.0992  quadrature 0.0993
+(II) N = 40, m = 5, 20000 circuits
+  j 20  measured 0.6658  formula 0.6667
+  j 26  measured 0.5833  formula 0.5833
+  j 30  measured 0.5017  formula 0.5000
+(III) half chain, window (0.3, 0.3 + pi) FIXED
+      N   runs   E V      s.e.    E V - ln N / pi^2
+     32   4000  0.3787  0.0009  0.0276
+     64   2000  0.4502  0.0012  0.0288
+    128    600  0.5150  0.0022  0.0234
+    256    150  0.5878  0.0047  0.0260
+    512     40  0.6552  0.0100  0.0231
