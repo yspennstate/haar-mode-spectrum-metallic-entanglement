@@ -1,5 +1,7 @@
 # Haar mode spectrum, metallic entanglement: a two layer free fermion circuit
 
+PDF: [haar-mode-spectrum-metallic-entanglement.pdf](haar-mode-spectrum-metallic-entanglement.pdf)
+
 Paper and programs.
 
 - haar-mode-spectrum-metallic-entanglement.pdf, haar-mode-spectrum-metallic-entanglement.tex: the paper.
